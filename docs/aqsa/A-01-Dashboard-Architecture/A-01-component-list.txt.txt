@@ -1,0 +1,49 @@
+A-01: Reusable Component List
+
+Owner: Aqsa
+
+The dashboard will use reusable UI components so the interface stays consistent.
+
+Planned reusable components:
+
+1. Sidebar
+Purpose: Shows navigation links such as Dashboard, Labs, Devices, Alerts, Security Events, Environment, AI/Anomaly and Settings.
+
+2. Header / Top Bar
+Purpose: Shows selected lab, live status, admin user and logout option.
+
+3. Device Card
+Purpose: Shows one PC/device with name, status, CPU/RAM summary and simulated/real label.
+
+4. Metric Card
+Purpose: Shows values such as CPU, RAM, Disk, Network, Uptime, Temperature and Humidity.
+
+5. Status Badge
+Purpose: Shows states like Online, Offline, Warning, Critical, Simulated, Pending, Success and Failed.
+
+6. Alert Card / Alert Row
+Purpose: Shows alert title, severity, status, device name and available actions.
+
+7. Security Event Row
+Purpose: Shows USB/security event type, device, timestamp and policy/status.
+
+8. Command Button
+Purpose: Shows authorized actions such as Start, Lock, Restart, Shutdown and Wake-on-LAN where supported.
+
+9. Exam Mode Control
+Purpose: Shows Exam Mode status and ON/OFF control where supported.
+
+10. Chart Area
+Purpose: Shows telemetry history such as CPU/RAM usage over time.
+
+11. Loading State
+Purpose: Shows loading message/skeleton while data is being fetched.
+
+12. Error State
+Purpose: Shows clear error message if backend/API is unavailable.
+
+13. Empty State
+Purpose: Shows friendly message when there is no data, for example no alerts or no devices.
+
+Note:
+These are planned components for dashboard architecture. Some components may be implemented later when backend/API support is available.

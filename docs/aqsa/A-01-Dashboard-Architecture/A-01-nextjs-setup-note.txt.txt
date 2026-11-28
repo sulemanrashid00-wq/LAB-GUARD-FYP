@@ -1,0 +1,32 @@
+A-01: Next.js Frontend Setup Evidence
+
+Owner: Aqsa
+
+The initial Next.js frontend project has been created inside the frontend folder.
+
+Project path:
+LabGuard-X/frontend
+
+Setup command used:
+npx create-next-app@latest frontend
+
+Selected setup options:
+- JavaScript instead of TypeScript
+- ESLint enabled
+- Tailwind CSS enabled
+- src directory enabled
+- App Router enabled
+- Extra/experimental options disabled
+
+Run command used:
+cd frontend
+npm run dev
+
+Local development URL:
+http://localhost:3000
+
+Evidence:
+A screenshot of the default Next.js page running at localhost:3000 has been saved as A-01-nextjs-running.png.
+
+Note:
+This is the initial frontend project setup only. Actual LabGuard-X dashboard pages and components will be developed in the next steps.

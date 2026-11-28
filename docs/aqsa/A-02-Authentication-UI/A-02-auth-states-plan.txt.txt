@@ -1,0 +1,121 @@
+A-02: Authentication UI States Plan
+
+Owner: Aqsa
+
+This document defines the planned authentication states for the LabGuard-X Login UI.
+
+1. Normal State
+Description:
+The login page is visible with username input, password input and Login button.
+
+UI behavior:
+- Username and password fields are empty.
+- No error message is shown.
+- Login button is enabled.
+
+Evidence:
+A-02-login-ui.png
+
+2. Empty Fields Error
+Description:
+User clicks Login without entering username and/or password.
+
+UI behavior:
+- Show error message: Please enter both username and password.
+- Do not send request to backend.
+- Keep user on login page.
+
+Evidence:
+A-02-login-error-state.png
+
+3. Loading State
+Description:
+User submits username/password and frontend is waiting for backend response.
+
+UI behavior:
+- Disable Login button.
+- Button text changes to Checking... or Logging in...
+- Prevent duplicate submissions.
+
+4. Successful Login State
+Description:
+Backend accepts username/password and returns access token.
+
+Expected backend response:
+{
+  "access_token": "jwt_token_here",
+  "token_type": "bearer",
+  "role": "admin"
+}
+
+Planned UI behavior:
+- Save token according to prototype storage decision.
+- Redirect admin to /dashboard.
+- Use token in Authorization header for future protected API requests.
+
+5. Invalid Credentials State
+Description:
+Backend rejects username/password.
+
+Planned UI behavior:
+- Show clear error message such as: Invalid username or password.
+- Do not save token.
+- Keep user on login page.
+
+Pending confirmation:
+Exact backend error response format from Suleman.
+
+6. Unauthorized State
+Description:
+User tries to access protected dashboard page without valid token.
+
+Planned UI behavior:
+- Redirect user to /login.
+- Show message if supported: Please login to continue.
+
+Pending confirmation:
+Protected route behavior and response code from backend.
+
+7. Session Expired State
+Description:
+Saved token becomes expired or invalid.
+
+Planned UI behavior:
+- Remove saved token.
+- Redirect user to /login.
+- Show message if supported: Session expired. Please login again.
+
+Pending confirmation:
+Token expiry behavior and backend response format.
+
+8. Backend Unavailable State
+Description:
+Login API cannot be reached due to backend/network issue.
+
+Planned UI behavior:
+- Show error message: Cannot reach server. Please try again.
+- Keep user on login page.
+- Do not save token.
+
+9. Logout State
+Description:
+Admin clicks logout after successful login.
+
+Expected API:
+POST /api/v1/auth/logout
+
+Required header:
+Authorization: Bearer <jwt_token>
+
+Expected response:
+{
+  "message": "Logged out successfully"
+}
+
+Planned UI behavior:
+- Call logout API where available.
+- Clear token locally.
+- Redirect to /login.
+
+Notes:
+Real backend integration is pending backend availability. Current UI proves layout and validation states only.

@@ -1,0 +1,61 @@
+A-02: Authentication API Contract
+
+Owner: Aqsa
+Backend/API provided by: Suleman
+
+This document records the initial authentication API contract shared by Suleman for Month 2 work.
+
+1. Login API
+
+Endpoint:
+POST /api/v1/auth/login
+
+Request body:
+{
+  "username": "admin",
+  "password": "your_password"
+}
+
+Response:
+{
+  "access_token": "jwt_token_here",
+  "token_type": "bearer",
+  "role": "admin"
+}
+
+Frontend use:
+The login page will send username and password to this endpoint. If login is successful, the frontend will receive a JWT access token and user role.
+
+2. Logout API
+
+Endpoint:
+POST /api/v1/auth/logout
+
+Required header:
+Authorization: Bearer <jwt_token>
+
+Response:
+{
+  "message": "Logged out successfully"
+}
+
+Frontend use:
+The logout action will call this endpoint using the saved JWT token.
+
+3. Authentication Flow
+
+- Admin enters username and password on the Login page.
+- Frontend sends login request to POST /api/v1/auth/login.
+- Backend returns access_token, token_type and role.
+- Frontend stores the token for future authenticated requests.
+- Future API requests will include:
+  Authorization: Bearer <jwt_token>
+- Logout will call POST /api/v1/auth/logout.
+
+4. Notes / Questions to Confirm Later
+
+- Exact backend base URL needs to be confirmed.
+- Token storage method needs to be finalized for the prototype.
+- Invalid credentials response format needs to be confirmed.
+- Unauthorized/session expired response format needs to be confirmed.
+- Whether role will always be "admin" or support other roles needs to be confirmed.

@@ -1,0 +1,36 @@
+A-02: Authentication Integration-Ready Note
+
+Owner: Aqsa
+
+This note documents the 30th checkpoint work for A-02 Authentication UI.
+
+Completed frontend work:
+- Created API client helper at frontend/src/lib/api.js.
+- Created authentication helper at frontend/src/lib/auth.js.
+- Added .env.example file for backend base URL configuration.
+- Updated Login page to call Suleman's login API contract:
+  POST /api/v1/auth/login
+- Login page now sends username and password in the expected request body.
+- Login page handles empty fields, loading state, API error state and backend-unavailable state.
+- Added basic Dashboard placeholder route:
+  /dashboard
+- Added Logout button on Dashboard placeholder which clears local auth data and redirects to /login.
+
+Evidence saved:
+- A-02-login-ui.png
+- A-02-login-error-state.png
+- A-02-login-validation-success.png
+- A-02-dashboard-placeholder.png
+- A-02-backend-unavailable-state.png
+
+Current status:
+The frontend authentication flow is integration-ready according to Suleman's API contract.
+
+Pending:
+- Full backend login test with running FastAPI backend.
+- Exact invalid-credentials response confirmation.
+- Unauthorized/session-expired response testing.
+- Final token storage/security approach may be improved later according to backend decision.
+
+Important note:
+The backend-unavailable screenshot is expected at this stage because local backend was not running during frontend test.
