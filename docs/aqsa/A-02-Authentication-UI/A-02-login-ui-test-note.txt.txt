@@ -1,0 +1,36 @@
+A-02: Login UI Test Evidence
+
+Owner: Aqsa
+
+The initial Login UI has been created in the Next.js frontend project.
+
+Route:
+http://localhost:3000/login
+
+Implemented UI elements:
+- LabGuard-X title/logo area
+- Username input field
+- Password input field
+- Login button
+- Error message area
+- Info/success message area
+- Loading state text on button
+
+Test evidence saved:
+1. A-02-login-ui.png
+   Shows the normal login screen.
+
+2. A-02-login-error-state.png
+   Shows validation error when username/password fields are empty.
+
+3. A-02-login-validation-success.png
+   Shows form validation working when username and password are entered.
+
+Current status:
+The Login UI is created and client-side validation is working.
+Backend API integration is pending. Integration will be done according to Suleman's authentication API contract:
+POST /api/v1/auth/login
+POST /api/v1/auth/logout
+
+Note:
+This UI does not yet perform real login with backend. It only proves the frontend login form, validation, loading/info states, and screen layout.

@@ -1,0 +1,56 @@
+A-01: Dashboard Page List
+
+Owner: Aqsa
+
+The LabGuard-X dashboard will include the following planned pages:
+
+1. Login Page
+Route: /login
+Purpose: Allows admin to log in and access protected dashboard pages.
+
+2. Main Dashboard Page
+Route: /dashboard
+Purpose: Shows lab overview, device summary, device grid, recent alerts and room/environment summary.
+
+3. Labs Page
+Route: /labs
+Purpose: Shows available labs and allows admin to select a lab.
+
+4. Devices Page
+Route: /devices
+Purpose: Shows all registered PCs/devices with online/offline status.
+
+5. Device Details Page
+Route: /devices/[id]
+Purpose: Shows one device's details, telemetry, history chart, processes, alerts, USB events, Exam Mode and authorized command controls.
+
+6. Alerts Page
+Route: /alerts
+Purpose: Shows system alerts, severity, status and acknowledgement/resolution actions where supported.
+
+7. Security Events Page
+Route: /security-events
+Purpose: Shows USB/security events from endpoint devices.
+
+8. Exam Mode Page
+Route: /exam-mode
+Purpose: Shows Exam Mode status and authorized controls.
+
+9. Audit History Page
+Route: /audit-history
+Purpose: Shows history of important admin/system actions.
+
+10. Anomaly Page
+Route: /anomaly
+Purpose: Shows unusual-pattern/anomaly results with explanation and limitations.
+
+11. Environment Page
+Route: /environment
+Purpose: Shows temperature and humidity readings from ESP32/DHT22 when available.
+
+12. Settings Page
+Route: /settings
+Purpose: Shows configurable dashboard/system settings as agreed with the team.
+
+Note:
+These pages are planned for the dashboard architecture. Actual implementation will be completed phase by phase according to the project roadmap.

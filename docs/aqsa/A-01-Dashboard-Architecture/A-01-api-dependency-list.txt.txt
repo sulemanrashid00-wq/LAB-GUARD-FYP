@@ -1,0 +1,161 @@
+A-01: Initial API Dependency List
+
+Owner: Aqsa
+
+The frontend dashboard depends on backend/API contracts from Suleman and data fields from other modules.
+
+Initial API/data dependencies:
+
+1. Authentication API
+Needed for:
+- Login
+- Logout
+- Protected dashboard routes
+- Session expired/unauthorized states
+
+Required fields:
+- username/email
+- password
+- token/session
+- user role/name
+- error message
+
+2. Lab API
+Needed for:
+- Lab selection
+- Dashboard lab context
+- Lab grid
+
+Required fields:
+- lab id
+- lab name
+- lab location/description if available
+
+3. Device API
+Needed for:
+- Device list
+- Device cards
+- Device details page
+
+Required fields:
+- device id
+- hostname
+- IP address
+- MAC address
+- OS
+- lab id/name
+- online/offline status
+- last seen time
+- is_simulated true/false
+
+4. Telemetry API
+Needed for:
+- CPU/RAM/Disk/Network/Uptime cards
+- History chart
+
+Required fields:
+- device id
+- timestamp
+- CPU usage
+- RAM usage
+- Disk usage
+- Network usage
+- Uptime
+
+5. Alerts API
+Needed for:
+- Alerts page
+- Recent alerts on dashboard
+- Device-specific alerts
+
+Required fields:
+- alert id
+- device id/name
+- alert type
+- severity
+- status
+- created time
+- acknowledged/resolved time where available
+
+6. Security Events API
+Needed for:
+- USB/security events page
+- Device-specific USB events
+
+Required fields:
+- event id
+- device id/name
+- event type
+- USB/device information where available
+- timestamp
+- policy/status
+
+7. Command API
+Needed for:
+- Start
+- Lock
+- Restart
+- Shutdown
+- Wake-on-LAN
+- Exam Mode actions
+
+Required fields:
+- command id
+- device id
+- command type
+- requested by
+- status pending/success/failed
+- result message
+- timestamp
+
+8. Exam Mode API
+Needed for:
+- Exam Mode status
+- Exam Mode ON/OFF control
+
+Required fields:
+- device id
+- exam mode status
+- policy state
+- last updated time
+- result/status of requested change
+
+9. Audit History API
+Needed for:
+- Audit history page
+
+Required fields:
+- audit id
+- action type
+- actor/user
+- target device/module
+- timestamp
+- result/status
+
+10. Anomaly API
+Needed for:
+- AI/anomaly page
+
+Required fields:
+- device id
+- anomaly score
+- severity/status
+- explanation
+- timestamp
+- model status/limitations if available
+
+11. Environment API
+Needed for:
+- Environment page
+- Temperature/humidity cards
+
+Required fields:
+- sensor id
+- lab id
+- temperature
+- humidity
+- timestamp
+- freshness/stale status
+
+Note:
+This is an initial dependency list. Final field names and response formats will be confirmed with Suleman's API contract before implementation.
